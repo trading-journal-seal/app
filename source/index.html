@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Sealed entry</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f4f5;
+        --surface: #ffffff;
+        --text: #18181b;
+        --muted: #71717a;
+        --border: #e4e4e7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #18181b;
+          --surface: #212124;
+          --text: #f4f4f5;
+          --muted: #a1a1aa;
+          --border: #2f2f33;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1rem;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+      }
+      main { width: 100%; max-width: 34rem; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.25rem 1.4rem;
+      }
+      h1 { margin: 0 0 .35rem; font-size: 1.05rem; letter-spacing: .01em; }
+      p { margin: .35rem 0; color: var(--muted); }
+      .row { display: flex; gap: 1rem; padding: .45rem 0; border-top: 1px solid var(--border); }
+      .section {
+        margin-top: .5rem;
+        padding-top: .55rem;
+        border-top: 1px solid var(--border);
+        font-size: .72rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .section + .row { border-top: 0; }
+      .row:first-child { border-top: 0; }
+      dt { flex: 0 0 9.5rem; margin: 0; color: var(--muted); font-size: .85rem; }
+      dd { margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      dl { margin: 0; }
+      pre {
+        margin: .75rem 0 0;
+        padding: .75rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: .8rem;
+      }
+      details { margin-top: 1rem; }
+      summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
+      footer { margin-top: 1.1rem; color: var(--muted); font-size: .78rem; }
+      footer a { color: inherit; }
+      code { font-size: .82em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="wait" class="card">
+        <h1>Opening the seal…</h1>
+        <p>Fetching the signature from drand.</p>
+      </section>
+
+      <section id="early" class="card" hidden>
+        <h1>🔒 Not open yet</h1>
+        <p>
+          This entry opens <strong id="early-when"></strong>. Until then no
+          one can read it — the person who wrote it included.
+        </p>
+        <p>drand round: <code id="early-round"></code></p>
+      </section>
+
+      <section id="open" class="card" hidden>
+        <h1>🔓 Entry open</h1>
+        <p>Decrypted in this browser, using drand’s published signature.</p>
+        <dl id="packet"></dl>
+        <details id="raw-details">
+          <summary>Show raw contents</summary>
+          <pre id="raw"></pre>
+        </details>
+      </section>
+
+      <section id="error" class="card" hidden>
+        <h1>Couldn’t open it</h1>
+        <p id="error-msg"></p>
+        <p id="error-detail"></p>
+      </section>
+
+      <footer>
+        The entry travels in this page’s address, after the <code>#</code>, and
+        never reaches any server. Decryption relies on
+        <a href="https://drand.love">drand</a>; the same ciphertext also opens in
+        <a href="https://timevault.drand.love">Timevault</a> or with
+        <a href="https://github.com/drand/tlock"><code>tle</code></a>.
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
